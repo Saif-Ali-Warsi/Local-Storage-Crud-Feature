@@ -1,0 +1,49 @@
+<div class="wrapper">
+<form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+  <input type="text" formControlName="userName" placeholder="User name.." />
+
+  <br /><br />
+
+  <input type="text" formControlName="userAge" placeholder="User age.." />
+
+  <br /><br />
+
+  <input type="text" formControlName="userCity" placeholder="User city.." />
+
+  <br /><br /><br />
+
+  <button type="submit">Add User</button>
+</form>
+<br /><br />
+<div class="table-container">
+  <table class="dark-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>City</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (user of users; track user.id; let i = $index) {
+      <tr>
+        <td>{{ user.userName }}</td>
+        <td>{{ user.userAge }}</td>
+        <td>{{ user.userCity }}</td>
+
+        <td>
+          <button class="btn-override" (click)="onDelete(i)">Delete</button>
+        </td>
+      </tr>
+      } @empty {
+      <tr>
+        <td colspan="6">
+          <p class="empty-state">no users</p>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>
+</div>
